@@ -1,0 +1,1502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Descent — from vacuum to the hadal deep</title>
+<meta name="description" content="One continuous fall: twelve million kilometres of space, one atmosphere, and eleven kilometres of ocean.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=IBM+Plex+Mono:wght@300;400;500&family=IBM+Plex+Sans:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --pages: 2200vh;
+
+    /* instrument chrome — adapts to what's outside the window */
+    --ink: #EDF3F8;
+    --ink-dim: rgba(237,243,248,.52);
+    --ink-faint: rgba(237,243,248,.18);
+    --mark: #E8A13A;          /* reference marks already passed */
+    --shadow: rgba(0,6,12,.55);
+
+    --display: "Bodoni Moda", "Didot", "Times New Roman", serif;
+    --body: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+    --data: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+    --gutter: clamp(1rem, 4vw, 3.25rem);
+  }
+
+  *{ box-sizing: border-box; }
+
+  html{ background:#000306; overscroll-behavior-y:none; }
+
+  body{
+    margin:0;
+    position:relative;          /* chapters resolve % against the full fall */
+    height: var(--pages);
+    color: var(--ink);
+    font-family: var(--body);
+    font-weight:300;
+    -webkit-font-smoothing: antialiased;
+    overscroll-behavior-y: none;
+  }
+
+  /* ── the world ─────────────────────────────────────────── */
+  #world{
+    position:fixed; inset:0;
+    width:100%; height:100%;
+    z-index:0;
+    display:block;
+  }
+  #grain{
+    position:fixed; inset:-50%;
+    z-index:1; pointer-events:none;
+    opacity:.10; mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/></filter><rect width='180' height='180' filter='url(%23n)'/></svg>");
+  }
+
+  /* ── chapters ──────────────────────────────────────────── */
+  #scroller{
+    position:absolute; inset:0;
+    height:100%;
+    z-index:2;
+    pointer-events:none;
+  }
+  .chapter{
+    position:absolute;
+    left:50%; top:0;
+    width:min(36rem, calc(100vw - 2 * var(--gutter) - 5.5rem));
+    transform: translate(-50%, -50%);
+    opacity:0;
+  }
+  .eyebrow{
+    font-family:var(--data);
+    font-size:.6875rem;
+    font-weight:400;
+    letter-spacing:.22em;
+    text-transform:uppercase;
+    color:var(--ink-dim);
+    margin:0 0 1.1rem;
+    display:flex; align-items:center; gap:.75rem;
+  }
+  .eyebrow::after{
+    content:""; flex:1; height:1px;
+    background:var(--ink-faint);
+  }
+  .chapter h2{
+    font-family:var(--display);
+    font-weight:400;
+    font-size:clamp(2.1rem, 5.6vw, 3.5rem);
+    line-height:1.04;
+    letter-spacing:-.015em;
+    margin:0 0 1rem;
+    text-wrap:balance;
+    text-shadow:0 1px 26px var(--shadow);
+  }
+  .chapter p{
+    font-size:clamp(1rem, 1.35vw, 1.075rem);
+    line-height:1.62;
+    margin:0;
+    max-width:32rem;
+    color:var(--ink);
+    opacity:.88;
+    text-shadow:0 1px 18px var(--shadow);
+  }
+  .readingline{
+    margin-top:1.5rem;
+    padding-top:.85rem;
+    border-top:1px solid var(--ink-faint);
+    font-family:var(--data);
+    font-size:.75rem;
+    font-weight:400;
+    letter-spacing:.09em;
+    color:var(--ink-dim);
+    display:flex; flex-wrap:wrap; gap:.4rem 1.4rem;
+  }
+  .readingline b{ font-weight:500; color:var(--ink); opacity:.8; }
+
+  /* ── masthead ──────────────────────────────────────────── */
+  #masthead{
+    position:fixed; z-index:4;
+    top:var(--gutter); left:var(--gutter);
+    pointer-events:none;
+  }
+  #masthead .wordmark{
+    font-family:var(--display);
+    font-size:1.05rem;
+    letter-spacing:.42em;
+    text-indent:.42em;
+    margin:0;
+    text-shadow:0 1px 20px var(--shadow);
+  }
+  #masthead .sub{
+    font-family:var(--data);
+    font-size:.625rem;
+    letter-spacing:.2em;
+    text-transform:uppercase;
+    color:var(--ink-dim);
+    margin:.4rem 0 0;
+  }
+
+  /* ── the instrument ────────────────────────────────────── */
+  #instrument{
+    position:fixed; z-index:4;
+    left:var(--gutter);
+    bottom:calc(var(--gutter) + env(safe-area-inset-bottom, 0px));
+    pointer-events:none;
+    text-shadow:0 1px 20px var(--shadow);
+  }
+  #instrument .figure{
+    display:flex; align-items:baseline; gap:.5rem;
+  }
+  #value{
+    font-family:var(--data);
+    font-weight:300;
+    font-size:clamp(2.4rem, 7vw, 3.6rem);
+    line-height:.92;
+    letter-spacing:-.03em;
+    font-variant-numeric: tabular-nums;
+    display:block;
+  }
+  #unit{
+    font-family:var(--data);
+    font-size:.8125rem;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color:var(--ink-dim);
+  }
+  #mode{
+    font-family:var(--data);
+    font-size:.625rem;
+    letter-spacing:.28em;
+    text-transform:uppercase;
+    color:var(--ink-dim);
+    margin:0 0 .55rem;
+  }
+  #vitals{
+    margin-top:.9rem;
+    padding-top:.7rem;
+    border-top:1px solid var(--ink-faint);
+    font-family:var(--data);
+    font-size:.6875rem;
+    letter-spacing:.1em;
+    color:var(--ink-dim);
+    display:flex; gap:.5rem .95rem; flex-wrap:wrap;
+    max-width:22rem;
+  }
+  #vitals span{ white-space:nowrap; }
+  #vitals b{ font-weight:400; color:var(--ink); opacity:.78; }
+
+  /* ── reference rail ────────────────────────────────────── */
+  #rail{
+    position:fixed; z-index:5;
+    right:0; top:0; bottom:0;
+    width:clamp(4.5rem, 13vw, 12rem);
+    pointer-events:none;
+  }
+  #rail .spine{
+    position:absolute;
+    right:calc(var(--gutter) * .8); top:8vh; bottom:8vh;
+    width:1px;
+    background:linear-gradient(to bottom, transparent, var(--ink-faint) 8%, var(--ink-faint) 92%, transparent);
+  }
+  #rail .fill{
+    position:absolute;
+    right:calc(var(--gutter) * .8); top:8vh;
+    width:1px; height:0;
+    background:linear-gradient(to bottom, transparent, var(--ink-dim));
+  }
+  .tick{
+    position:absolute;
+    right:calc(var(--gutter) * .8);
+    transform:translateY(-50%);
+    display:flex; align-items:center; justify-content:flex-end;
+    gap:.6rem;
+    padding:.3rem 0 .3rem .6rem;
+    background:none; border:0;
+    font-family:var(--data);
+    font-size:.625rem;
+    letter-spacing:.11em;
+    text-transform:uppercase;
+    color:var(--ink-dim);
+    cursor:pointer;
+    pointer-events:auto;
+    text-align:right;
+    white-space:nowrap;
+    opacity:.5;
+    transition:opacity .35s ease, color .35s ease;
+  }
+  .tick .label{
+    display:none;
+  }
+  .tick::after{
+    content:"";
+    width:.6rem; height:1px;
+    background:currentColor;
+    flex:none;
+    transition:width .35s ease;
+  }
+  .tick:hover, .tick:focus-visible{ opacity:1; }
+  .tick:hover::after, .tick:focus-visible::after{ width:1.4rem; }
+  .tick.passed{ color:var(--mark); opacity:.85; }
+  .tick.near{ opacity:1; }
+  .tick.near .label{ display:inline; }
+  .tick:focus-visible{ outline:1px solid var(--ink); outline-offset:4px; }
+  @media (min-width:900px){
+    .tick .label{ display:inline; }
+    .tick{ opacity:.42; }
+  }
+
+  /* ── scroll invitation ─────────────────────────────────── */
+  #invite{
+    position:fixed; z-index:4;
+    left:50%; bottom:calc(var(--gutter) + env(safe-area-inset-bottom, 0px));
+    transform:translateX(-50%);
+    font-family:var(--data);
+    font-size:.625rem;
+    letter-spacing:.3em;
+    text-transform:uppercase;
+    color:var(--ink-dim);
+    pointer-events:none;
+    display:flex; flex-direction:column; align-items:center; gap:.7rem;
+  }
+  #invite .bar{
+    width:1px; height:2.6rem;
+    background:linear-gradient(to bottom, var(--ink-dim), transparent);
+    animation:drop 2.6s ease-in-out infinite;
+    transform-origin:top;
+  }
+  @keyframes drop{
+    0%,100%{ transform:scaleY(.35); opacity:.35; }
+    45%{ transform:scaleY(1); opacity:1; }
+  }
+
+  #end{
+    position:fixed; inset:auto 0 0 0; z-index:3;
+    pointer-events:none; opacity:0;
+    text-align:center;
+    padding:0 var(--gutter) calc(var(--gutter) + 9.5rem);
+    font-family:var(--data);
+    font-size:.6875rem;
+    letter-spacing:.24em;
+    text-transform:uppercase;
+    color:var(--ink-dim);
+  }
+
+  @media (max-width:640px){
+    #masthead .sub{ display:none; }
+    #vitals{ max-width:14rem; }
+    .chapter{ width:calc(100vw - var(--gutter) - 5.5rem); left:var(--gutter); transform:translate(0,-50%); }
+    #invite{ left:var(--gutter); transform:none; align-items:flex-start; }
+  }
+  @media (max-height:560px){
+    #instrument #vitals{ display:none; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    #invite .bar{ animation:none; opacity:.7; }
+    .chapter{ transition:none !important; }
+  }
+
+  .visually-hidden{
+    position:absolute; width:1px; height:1px; overflow:hidden;
+    clip:rect(0 0 0 0); clip-path:inset(50%); white-space:nowrap;
+  }
+</style>
+</head>
+<body>
+
+<canvas id="world" aria-hidden="true"></canvas>
+<div id="grain" aria-hidden="true"></div>
+
+<header id="masthead">
+  <p class="wordmark">DESCENT</p>
+  <p class="sub">A vertical passage · 12,000,000 km to 10,935 m</p>
+</header>
+
+<main id="scroller"></main>
+
+<div id="instrument" aria-live="off">
+  <p id="mode">Altitude</p>
+  <div class="figure">
+    <span id="value">12,000,000</span>
+    <span id="unit">km</span>
+  </div>
+  <div id="vitals">
+    <span>Pressure <b id="v-pressure">0 atm</b></span>
+    <span>Temp <b id="v-temp">−270 °C</b></span>
+    <span>Light <b id="v-light">Direct sun</b></span>
+  </div>
+</div>
+
+<nav id="rail" aria-label="Jump to a reference point">
+  <div class="spine"></div>
+  <div class="fill" id="railfill"></div>
+</nav>
+
+<div id="invite"><span class="bar"></span>Scroll to fall</div>
+<div id="end">You have reached the bottom. There is nowhere further down.</div>
+
+<p class="visually-hidden">This page is a scroll-driven illustration of a fall from deep space to the deepest point in the ocean. Each section is described in text as you scroll.</p>
+
+<script>
+(() => {
+'use strict';
+
+/* ══════════════════════════════════════════════════════════
+   0 · utilities
+   ══════════════════════════════════════════════════════════ */
+
+const clamp  = (v, a = 0, b = 1) => v < a ? a : v > b ? b : v;
+const lerp   = (a, b, t) => a + (b - a) * t;
+const smooth = t => { t = clamp(t); return t * t * (3 - 2 * t); };
+const frac   = v => v - Math.floor(v);
+const TAU    = Math.PI * 2;
+
+/** trapezoidal envelope: 0 before a, 1 between b and c, 0 after d */
+function ramp(p, a, b, c, d) {
+  if (p <= a || p >= d) return 0;
+  if (p < b) return smooth((p - a) / (b - a));
+  if (p <= c) return 1;
+  return smooth((d - p) / (d - c));
+}
+
+function mulberry32(seed) {
+  return function () {
+    seed |= 0; seed = seed + 0x6D2B79F5 | 0;
+    let t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+
+const hex2rgb = h => [
+  parseInt(h.slice(1, 3), 16),
+  parseInt(h.slice(3, 5), 16),
+  parseInt(h.slice(5, 7), 16)
+];
+const rgb = (c, a = 1) => `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},${a})`;
+const mixc = (a, b, t) => [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t)];
+
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ══════════════════════════════════════════════════════════
+   1 · the water column, as colour
+   ══════════════════════════════════════════════════════════ */
+
+const SKY = [
+  [0.000, '#01020A', '#05041A'],
+  [0.060, '#050418', '#0C0726'],
+  [0.120, '#0B0722', '#170C33'],
+  [0.190, '#03030F', '#0A0A24'],
+  [0.260, '#02030C', '#071233'],
+  [0.310, '#04091F', '#123058'],
+  [0.348, '#0A1A3E', '#2C5A97'],
+  [0.392, '#2A66B4', '#77B2DE'],
+  [0.445, '#4E8FCB', '#A9D2EA'],
+  [0.500, '#79B4DC', '#CFE7F2'],
+  [0.518, '#1D7CA6', '#0C6890'],
+  [0.575, '#0E6C93', '#0A5075'],
+  [0.645, '#074668', '#04304A'],
+  [0.715, '#032B44', '#021C2E'],
+  [0.785, '#01192B', '#010F1D'],
+  [0.865, '#010C17', '#00070E'],
+  [0.935, '#000609', '#000305'],
+  [1.000, '#000407', '#01090F']
+].map(s => [s[0], hex2rgb(s[1]), hex2rgb(s[2])]);
+
+function skyAt(p) {
+  let i = 0;
+  while (i < SKY.length - 2 && p > SKY[i + 1][0]) i++;
+  const a = SKY[i], b = SKY[i + 1];
+  const t = smooth((p - a[0]) / (b[0] - a[0]));
+  return [mixc(a[1], b[1], t), mixc(a[2], b[2], t)];
+}
+
+/* ══════════════════════════════════════════════════════════
+   2 · the log — what is written at each altitude
+   ══════════════════════════════════════════════════════════ */
+
+const CHAPTERS = [
+  { at: 0.018, eyebrow: 'Interplanetary space',
+    title: 'Nothing is holding you up',
+    body: 'There is no floor here and no ceiling. Down is simply the direction of the nearest large mass, and from twelve million kilometres out, Earth is a blue point you could hide behind a fingernail. Everything below is a matter of falling toward it.',
+    reading: [['Matter', 'about 5 atoms per cm³'], ['Sound', 'none']] },
+
+  { at: 0.078, eyebrow: 'The far field',
+    title: 'Light that left before there were oceans',
+    body: 'The soft bands behind you are dust and hydrogen lit from within by new stars. Nothing here is close. The nearest of these clouds is measured in thousands of years of travel at the speed of light, and it has not moved perceptibly in all of recorded history.',
+    reading: [['Nearest star', '4.2 light years'], ['Temp', '−270 °C']] },
+
+  { at: 0.140, eyebrow: 'Outer system',
+    title: 'A world made entirely of weather',
+    body: 'You pass a gas giant at a distance that still feels close. It has no surface to land on — only atmosphere thickening under its own weight until hydrogen stops behaving like a gas. In a sense it is the same journey you are making, run to a different conclusion.',
+    reading: [['Pass distance', '2.1 million km'], ['Storms', 'centuries old']] },
+
+  { at: 0.205, eyebrow: 'Lunar distance',
+    title: 'The last dry ground for 384,400 km',
+    body: 'The Moon keeps one face turned toward Earth and has done for billions of years. Its dust has never been rained on. Twelve people have stood in it; the footprints they left have no wind to erase them and will outlast every city below.',
+    reading: [['Distance to Earth', '384,400 km'], ['Gravity', '1/6 g']] },
+
+  { at: 0.268, eyebrow: 'High orbit',
+    title: 'Blue, and then immediately not blue',
+    body: 'From here the whole planet fits in one glance and the thing you notice is how thin it is. The bright band at the edge is the entire atmosphere — every cloud, every storm, every breath ever taken — held in a layer proportionally thinner than the skin of an apple.',
+    reading: [['Geostationary', '35,786 km'], ['Orbital speed', '3.1 km/s']] },
+
+  { at: 0.325, eyebrow: 'Entry interface',
+    title: 'Air becomes a solid thing',
+    body: 'At eight kilometres per second, the atmosphere stops being empty. The glow ahead is not friction but compression: air shoved aside faster than it can move, heated white by the shove. This is the loudest, brightest part of the entire fall.',
+    reading: [['Kármán line', '100 km'], ['Peak heating', '~1,600 °C']] },
+
+  { at: 0.395, eyebrow: 'Troposphere',
+    title: 'The floor of the sky',
+    body: 'Cruising altitude. Everything that will ever be called weather happens beneath you now, in the bottom fifth of the atmosphere. The air outside is around −55 °C and too thin to breathe, and it is already the thickest air you have met all day.',
+    reading: [['Altitude', '11 km'], ['Outside air', '−55 °C']] },
+
+  { at: 0.455, eyebrow: 'Sea level approach',
+    title: 'Salt in the wind',
+    body: 'Seabirds work this layer for a living. An albatross can hold this altitude for hours without a wingbeat, reading pressure differences off the wave tops. The surface below is not a boundary so much as a rumour of one — it moves constantly and never quite stays put.',
+    reading: [['Wave height', '1.8 m'], ['Wind', '14 knots']] },
+
+  { at: 0.508, eyebrow: 'Sea level · 0 m',
+    title: 'The surface',
+    body: 'Everything changes at once. Air is roughly 800 times less dense than what waits underneath, so the moment you cross, pressure begins to climb by one atmosphere every ten metres. It will not stop climbing for another eleven kilometres.',
+    reading: [['Salinity', '35 g/kg'], ['Pressure gain', '+1 atm per 10 m']] },
+
+  { at: 0.565, eyebrow: 'Epipelagic · 0–200 m',
+    title: 'The sunlit zone',
+    body: 'This thin lid holds almost everything you picture when you picture the sea. Enough light reaches here for photosynthesis, so this is where the food is made. It is a few per cent of the ocean by volume, and it is feeding almost all the rest.',
+    reading: [['Light', '~1% of surface at 100 m'], ['Temp', '18 °C']] },
+
+  { at: 0.625, eyebrow: 'Descending · 400 m',
+    title: 'Something very large, unhurried',
+    body: 'Red disappeared first, around fifteen metres. Orange followed, then yellow, then green. Only blue is left to travel this far, which is why everything here is a shade of the same colour — including whatever just passed, holding one breath and heading further down than you can see.',
+    reading: [['Sperm whale dive', 'over 1,000 m'], ['Breath held', 'up to 90 min']] },
+
+  { at: 0.685, eyebrow: 'Mesopelagic · 200–1,000 m',
+    title: 'The twilight zone',
+    body: 'Not dark, but not usefully lit. Eyes here are enormous and pointed upward, hunting silhouettes against the last of the surface glow. Every night the animals of this layer rise to feed and sink again before dawn — the largest migration on Earth, performed by almost everything, twice a day.',
+    reading: [['Light', 'under 1%'], ['Migration', 'nightly, ~500 m']] },
+
+  { at: 0.745, eyebrow: 'Bathypelagic · 1,000–4,000 m',
+    title: 'The midnight zone',
+    body: 'Sunlight ends here — genuinely ends. From this point down, every photon you will see was made by something alive. Roughly three quarters of the animals in open water can produce their own light, which makes darkness less a condition than a canvas.',
+    reading: [['Sunlight', 'zero'], ['Pressure', '100–400 atm']] },
+
+  { at: 0.805, eyebrow: 'Descending · 2,400 m',
+    title: 'Light as a language',
+    body: 'A jellyfish flashes when something bites it, painting the attacker for whatever larger thing is watching. Others use light to lure, to counter-shade, to signal, or to leave a glowing decoy behind and vanish. Almost none of it is for seeing by.',
+    reading: [['Common colour', 'blue-green, 470–490 nm'], ['Temp', '4 °C']] },
+
+  { at: 0.865, eyebrow: 'Abyssopelagic · 4,000–6,000 m',
+    title: 'The abyss',
+    body: 'The water here has not touched the surface in something like a thousand years. Food arrives as a slow fall of dead things from far above — marine snow — and the animals waiting for it are built almost entirely out of patience. The lure ahead is the only advertisement for miles.',
+    reading: [['Pressure', '400–600 atm'], ['Temp', '2 °C']] },
+
+  { at: 0.920, eyebrow: 'Hadal · below 6,000 m',
+    title: 'The trench',
+    body: 'Below six kilometres the seafloor cracks open into trenches, and this is the only part of the ocean deep enough to qualify. There are fewer than thirty of them on the planet. Each is effectively an island — isolated, cold, and populated by things found nowhere else.',
+    reading: [['Trenches worldwide', 'under 30'], ['Pressure', '600–1,100 atm']] },
+
+  { at: 0.982, eyebrow: 'Challenger Deep · 10,935 m',
+    title: 'The bottom',
+    body: 'Eleven kilometres of water stands overhead, pressing with about eleven hundred times the weight of the atmosphere you started in — a tonne on every square centimetre. It is 1 °C, absolutely dark, and not empty: there are amphipods here, and sea cucumbers, and plastic debris has been photographed on the bottom.',
+    reading: [['Depth', '10,935 m'], ['Pressure', '~1,090 atm'], ['Temp', '1 °C']] }
+];
+
+const MARKS = [
+  { at: 0.205, label: 'The Moon · 384,400 km' },
+  { at: 0.268, label: 'Geostationary · 35,786 km' },
+  { at: 0.305, label: 'Space station · 400 km' },
+  { at: 0.345, label: 'Kármán line · 100 km' },
+  { at: 0.395, label: 'Cruising altitude · 11 km' },
+  { at: 0.508, label: 'Sea level · 0' },
+  { at: 0.582, label: 'Sunlight fades · 200 m' },
+  { at: 0.694, label: 'Darkness · 1,000 m' },
+  { at: 0.852, label: 'Titanic · 3,800 m' },
+  { at: 0.910, label: 'Hadal zone · 6,000 m' },
+  { at: 0.990, label: 'Challenger Deep · 10,935 m' }
+];
+
+/* ══════════════════════════════════════════════════════════
+   3 · instrument readings
+   ══════════════════════════════════════════════════════════ */
+
+const ALT = [[0, 1.2e10], [0.08, 2.4e9], [0.145, 6.4e8], [0.205, 3.844e8],
+             [0.268, 3.5786e7], [0.305, 4.0e5], [0.345, 1.0e5],
+             [0.395, 1.1e4], [0.455, 1.2e3], [0.508, 0]];
+
+const DEEP = [[0.508, 0], [0.565, 120], [0.625, 400], [0.685, 900],
+              [0.745, 1600], [0.805, 2400], [0.865, 4200], [0.920, 6400],
+              [0.982, 10935], [1, 10935]];
+
+function readAltitude(p) {
+  for (let i = 0; i < ALT.length - 1; i++) {
+    const [p0, v0] = ALT[i], [p1, v1] = ALT[i + 1];
+    if (p <= p1 || i === ALT.length - 2) {
+      const t = clamp((p - p0) / (p1 - p0));
+      if (v1 <= 0) return v0 * (1 - t) * (1 - t);
+      return Math.exp(lerp(Math.log(v0), Math.log(v1), t));
+    }
+  }
+  return 0;
+}
+
+function readDepth(p) {
+  for (let i = 0; i < DEEP.length - 1; i++) {
+    const [p0, v0] = DEEP[i], [p1, v1] = DEEP[i + 1];
+    if (p <= p1 || i === DEEP.length - 2) {
+      return lerp(v0, v1, clamp((p - p0) / (p1 - p0)));
+    }
+  }
+  return 0;
+}
+
+const group = n => Math.round(n).toLocaleString('en-US');
+const signed = n => (n < 0 ? '\u2212' : '') + Math.abs(Math.round(n));
+
+function altitudeLabel(m) {
+  const km = m / 1000;
+  if (km >= 1e6) return [(km / 1e6).toFixed(2), 'million km'];
+  if (km >= 1)   return [group(km), 'km'];
+  return [group(m), 'm'];
+}
+
+function vitalsFor(p, alt, depth) {
+  if (p < 0.508) {
+    let press, temp, light, c;
+    if (alt > 1e5) press = '0 atm';
+    else {
+      const atm = Math.exp(-alt / 8500);
+      press = atm >= 0.01 ? atm.toFixed(2) + ' atm' : atm.toExponential(1) + ' atm';
+    }
+    if (alt > 1e6)      c = -270;
+    else if (alt > 1e5) c = -80;
+    else if (alt > 5e4) c = -60;
+    else if (alt > 1.1e4) c = -55;
+    else c = Math.round(lerp(-55, 15, clamp(1 - alt / 11000)));
+    temp = signed(c) + ' °C';
+    light = p < 0.30 ? 'Direct sun, no sky' : 'Full daylight';
+    if (p > 0.315 && p < 0.36) { temp = '1,600 °C at the shell'; light = 'Plasma'; }
+    return [press, temp, light];
+  }
+  const press = group(1 + depth / 10) + ' atm';
+  let temp, light;
+  if (depth < 150)       { temp = '18 °C'; light = 'Bright, blue-shifted'; }
+  else if (depth < 600)  { temp = '11 °C'; light = 'Dim blue'; }
+  else if (depth < 1000) { temp = '6 °C';  light = 'Last of the surface'; }
+  else if (depth < 4000) { temp = '4 °C';  light = 'Biological only'; }
+  else if (depth < 6000) { temp = '2 °C';  light = 'Biological only'; }
+  else                   { temp = '1 °C';  light = 'None'; }
+  return [press, temp, light];
+}
+
+/* ══════════════════════════════════════════════════════════
+   4 · build the page
+   ══════════════════════════════════════════════════════════ */
+
+const scroller = document.getElementById('scroller');
+const railEl   = document.getElementById('rail');
+const railFill = document.getElementById('railfill');
+
+const chapterEls = CHAPTERS.map(c => {
+  const el = document.createElement('article');
+  el.className = 'chapter';
+  el.style.top = `calc(${c.at} * (100% - 100vh) + 50vh)`;
+  el.innerHTML =
+    `<p class="eyebrow">${c.eyebrow}</p>` +
+    `<h2>${c.title}</h2>` +
+    `<p>${c.body}</p>` +
+    `<div class="readingline">` +
+      c.reading.map(r => `<span>${r[0]} <b>${r[1]}</b></span>`).join('') +
+    `</div>`;
+  scroller.appendChild(el);
+  return el;
+});
+
+const tickEls = MARKS.map(m => {
+  const b = document.createElement('button');
+  b.className = 'tick';
+  b.type = 'button';
+  b.style.top = `calc(8vh + ${(m.at * 84).toFixed(3)}vh)`;
+  b.innerHTML = `<span class="label">${m.label}</span>`;
+  b.setAttribute('aria-label', 'Go to ' + m.label);
+  b.addEventListener('click', () => {
+    const max = document.body.scrollHeight - window.innerHeight;
+    window.scrollTo({ top: m.at * max, behavior: reduceMotion ? 'auto' : 'smooth' });
+  });
+  railEl.appendChild(b);
+  return b;
+});
+
+const el = {
+  value: document.getElementById('value'),
+  unit: document.getElementById('unit'),
+  mode: document.getElementById('mode'),
+  press: document.getElementById('v-pressure'),
+  temp: document.getElementById('v-temp'),
+  light: document.getElementById('v-light'),
+  invite: document.getElementById('invite'),
+  end: document.getElementById('end'),
+  root: document.documentElement
+};
+
+/* ══════════════════════════════════════════════════════════
+   5 · canvas + scene
+   ══════════════════════════════════════════════════════════ */
+
+const cvs = document.getElementById('world');
+const ctx = cvs.getContext('2d', { alpha: false });
+let W = 0, H = 0, DPR = 1, DENS = 1;
+
+function sprite(size, stops) {
+  const c = document.createElement('canvas');
+  c.width = c.height = size;
+  const x = c.getContext('2d');
+  const g = x.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
+  for (const s of stops) g.addColorStop(s[0], s[1]);
+  x.fillStyle = g;
+  x.fillRect(0, 0, size, size);
+  return c;
+}
+
+const SP = {
+  soft:  sprite(128, [[0, 'rgba(255,255,255,1)'], [0.42, 'rgba(255,255,255,.42)'], [1, 'rgba(255,255,255,0)']]),
+  glow:  sprite(128, [[0, 'rgba(255,255,255,1)'], [0.18, 'rgba(255,255,255,.55)'], [1, 'rgba(255,255,255,0)']]),
+  cyan:  sprite(128, [[0, 'rgba(180,255,246,1)'], [0.2, 'rgba(90,220,230,.5)'], [1, 'rgba(40,150,190,0)']]),
+  warm:  sprite(128, [[0, 'rgba(255,232,190,1)'], [0.22, 'rgba(255,170,90,.45)'], [1, 'rgba(190,70,20,0)']]),
+  violet:sprite(128, [[0, 'rgba(220,190,255,1)'], [0.25, 'rgba(140,110,230,.4)'], [1, 'rgba(60,30,120,0)']])
+};
+
+function blit(spr, x, y, r, a) {
+  if (a <= 0.002) return;
+  ctx.globalAlpha = a;
+  ctx.drawImage(spr, x - r, y - r, r * 2, r * 2);
+  ctx.globalAlpha = 1;
+}
+
+let stars = [], nebulae = [], clouds = [], birds = [], snow = [], bubbles = [],
+    fish = [], jellies = [], flecks = [], rocks = [], worms = [], smoke = [];
+
+function buildScene() {
+  const r = mulberry32(20250725);
+  DENS = clamp((W * H) / (1440 * 900), 0.45, 1.35);
+
+  stars = [];
+  for (let i = 0, n = Math.round(620 * DENS); i < n; i++) {
+    stars.push({ x: r(), y: r(), s: 0.4 + r() * 1.6, m: 0.3 + r() * 0.7, ph: r() * TAU,
+                 hue: r() < 0.16 ? (r() < 0.5 ? [176,206,255] : [255,214,180]) : [255,255,255] });
+  }
+
+  nebulae = [];
+  for (let i = 0; i < 9; i++) {
+    nebulae.push({ x: r(), y: r(), r: 0.18 + r() * 0.42, spr: r() < 0.45 ? SP.violet : SP.cyan,
+                   a: 0.05 + r() * 0.1, par: 0.2 + r() * 0.5 });
+  }
+
+  clouds = [];
+  for (let i = 0, n = Math.round(46 * DENS); i < n; i++) {
+    const layer = i % 3;
+    clouds.push({
+      at: 0.318 + r() * 0.196,
+      span: [0.075, 0.055, 0.038][layer],
+      x: r() * 1.3 - 0.15,
+      r: (0.07 + r() * 0.16) * (1 + layer * 0.55),
+      a: [0.32, 0.5, 0.72][layer],
+      puffs: Array.from({ length: 5 }, () => [r() * 2 - 1, (r() * 2 - 1) * 0.42, 0.45 + r() * 0.6])
+    });
+  }
+
+  birds = [];
+  for (let i = 0; i < 11; i++) {
+    birds.push({ at: 0.442 + r() * 0.045, span: 0.03, x: 0.1 + r() * 0.8,
+                 s: 8 + r() * 16, ph: r() * TAU, sp: 0.6 + r() * 0.8 });
+  }
+
+  snow = [];
+  for (let i = 0, n = Math.round(340 * DENS); i < n; i++) {
+    snow.push({ x: r(), y0: r(), r: 0.5 + r() * 2.2, rate: 2.2 + r() * 7,
+                drift: r() * 0.014, sway: 0.004 + r() * 0.016, ph: r() * TAU, a: 0.15 + r() * 0.55 });
+  }
+
+  bubbles = [];
+  for (let i = 0, n = Math.round(90 * DENS); i < n; i++) {
+    bubbles.push({ x: r(), y0: r(), r: 1 + r() * 4, rate: 12 + r() * 26, ph: r() * TAU });
+  }
+
+  fish = [];
+  for (let i = 0, n = Math.round(120 * DENS); i < n; i++) {
+    fish.push({ ox: (r() * 2 - 1), oy: (r() * 2 - 1), s: 3 + r() * 5, ph: r() * TAU });
+  }
+
+  jellies = [];
+  for (let i = 0; i < 9; i++) {
+    jellies.push({ at: 0.66 + r() * 0.20, span: 0.036, x: 0.12 + r() * 0.76,
+                   r: 16 + r() * 46, ph: r() * TAU, tent: 4 + Math.floor(r() * 4) });
+  }
+
+  flecks = [];
+  for (let i = 0, n = Math.round(150 * DENS); i < n; i++) {
+    flecks.push({ x: r(), y0: r(), r: 1 + r() * 2.6, rate: 3 + r() * 8,
+                  ph: r() * TAU, sp: 0.4 + r() * 1.4,
+                  spr: r() < 0.75 ? SP.cyan : SP.violet });
+  }
+
+  rocks = [];
+  for (let i = 0; i < 16; i++) {
+    rocks.push({ x: r(), w: 0.02 + r() * 0.09, h: 0.008 + r() * 0.05, seed: r() });
+  }
+
+  worms = [];
+  for (let i = 0; i < 34; i++) {
+    worms.push({ x: 0.5 + (r() * 2 - 1) * 0.22, h: 0.02 + r() * 0.06, lean: (r() * 2 - 1) * 0.3, ph: r() * TAU });
+  }
+
+  smoke = [];
+  for (let i = 0; i < 46; i++) {
+    smoke.push({ t: r(), x: (r() * 2 - 1), r: 6 + r() * 26, sp: 0.35 + r() * 0.9 });
+  }
+}
+
+function resize() {
+  DPR = Math.min(2, window.devicePixelRatio || 1);
+  W = window.innerWidth;
+  H = window.innerHeight;
+  cvs.width = Math.max(1, Math.floor(W * DPR));
+  cvs.height = Math.max(1, Math.floor(H * DPR));
+  cvs.style.width = W + 'px';
+  cvs.style.height = H + 'px';
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  buildScene();
+}
+
+/* position of something we are falling past */
+const flow = (p, at, span) => H * 0.5 + ((at - p) / span) * H;
+
+/* ══════════════════════════════════════════════════════════
+   6 · the world, drawn
+   ══════════════════════════════════════════════════════════ */
+
+function drawBackdrop(p) {
+  const [top, bot] = skyAt(p);
+  const g = ctx.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, rgb(top));
+  g.addColorStop(1, rgb(bot));
+  ctx.fillStyle = g;
+  ctx.fillRect(-40, -40, W + 80, H + 80);
+}
+
+function drawStars(p, t) {
+  const o = ramp(p, -1, -1, 0.20, 0.335);
+  if (o <= 0) return;
+  ctx.globalCompositeOperation = 'lighter';
+  for (const s of stars) {
+    const y = frac(s.y + p * 1.25) * (H + 30) - 15;
+    const x = s.x * W;
+    const tw = reduceMotion ? 1 : 0.72 + 0.28 * Math.sin(t * 1.7 + s.ph);
+    const a = o * s.m * tw;
+    ctx.fillStyle = rgb(s.hue, a);
+    ctx.fillRect(x, y, s.s, s.s);
+    if (s.s > 1.4) blit(SP.glow, x, y, s.s * 3.6, a * 0.35);
+  }
+  ctx.globalCompositeOperation = 'source-over';
+}
+
+function drawNebulae(p) {
+  const o = ramp(p, -1, -1, 0.135, 0.245);
+  if (o <= 0) return;
+  ctx.globalCompositeOperation = 'lighter';
+  for (const n of nebulae) {
+    const y = frac(n.y + p * n.par * 1.6) * (H * 1.6) - H * 0.3;
+    blit(n.spr, n.x * W, y, n.r * Math.max(W, H) * 0.9, n.a * o);
+  }
+  ctx.globalCompositeOperation = 'source-over';
+}
+
+function drawGalaxy(p) {
+  const o = ramp(p, 0.03, 0.075, 0.105, 0.17);
+  if (o <= 0) return;
+  const y = flow(p, 0.09, 0.14), x = W * 0.71, r = Math.min(W, H) * 0.34;
+  ctx.save();
+  ctx.globalCompositeOperation = 'lighter';
+  ctx.translate(x, y);
+  ctx.rotate(-0.5);
+  ctx.scale(1, 0.32);
+  blit(SP.soft, 0, 0, r, 0.14 * o);
+  blit(SP.warm, 0, 0, r * 0.34, 0.3 * o);
+  ctx.restore();
+  ctx.globalCompositeOperation = 'source-over';
+}
+
+function planet(x, y, r, base, lit, ring) {
+  const g = ctx.createRadialGradient(x - r * 0.4, y - r * 0.45, r * 0.05, x, y, r * 1.05);
+  g.addColorStop(0, rgb(lit));
+  g.addColorStop(0.55, rgb(base));
+  g.addColorStop(1, rgb(mixc(base, [3, 4, 12], 0.82)));
+  ctx.fillStyle = g;
+  ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fill();
+
+  if (ring) {
+    ctx.save();
+    ctx.translate(x, y); ctx.rotate(-0.34); ctx.scale(1, 0.16);
+    ctx.strokeStyle = rgb(mixc(base, [255, 245, 225], 0.5), 0.5);
+    ctx.lineWidth = r * 0.16;
+    ctx.beginPath(); ctx.arc(0, 0, r * 1.55, 0, TAU); ctx.stroke();
+    ctx.lineWidth = r * 0.05;
+    ctx.strokeStyle = rgb(mixc(base, [255, 245, 225], 0.7), 0.35);
+    ctx.beginPath(); ctx.arc(0, 0, r * 1.86, 0, TAU); ctx.stroke();
+    ctx.restore();
+  }
+}
+
+function drawPlanets(p) {
+  const a = ramp(p, 0.098, 0.128, 0.152, 0.192);
+  if (a > 0) {
+    const y = flow(p, 0.14, 0.075);
+    ctx.globalAlpha = a;
+    planet(W * 0.30, y, Math.min(W, H) * 0.17, [176, 142, 96], [246, 226, 186], true);
+    ctx.globalAlpha = 1;
+  }
+  const b = ramp(p, 0.168, 0.196, 0.214, 0.248);
+  if (b > 0) {
+    const y = flow(p, 0.205, 0.055);
+    ctx.globalAlpha = b;
+    planet(W * 0.70, y, Math.min(W, H) * 0.20, [150, 148, 146], [232, 231, 228], false);
+    // craters
+    const r = Math.min(W, H) * 0.20, rn = mulberry32(7);
+    ctx.save();
+    ctx.beginPath(); ctx.arc(W * 0.70, y, r, 0, TAU); ctx.clip();
+    for (let i = 0; i < 14; i++) {
+      const cx = W * 0.70 + (rn() * 2 - 1) * r * 0.8;
+      const cy = y + (rn() * 2 - 1) * r * 0.8;
+      const cr = r * (0.03 + rn() * 0.11);
+      ctx.fillStyle = 'rgba(70,72,78,.32)';
+      ctx.beginPath(); ctx.arc(cx, cy, cr, 0, TAU); ctx.fill();
+    }
+    ctx.restore();
+    ctx.globalAlpha = 1;
+  }
+}
+
+function drawEarth(p) {
+  const t = (p - 0.20) / 0.135;
+  if (t < -0.05 || t > 1.35) return;
+  const tc = clamp(t);
+  const r = H * (0.10 + Math.pow(tc, 2.05) * 22);
+  const topY = H * (0.46 + smooth((tc - 0.52) / 0.48) * 0.95);
+  const cy = topY + r;
+  const cx = W * 0.5;
+  const fade = 1 - smooth((t - 1.02) / 0.3);
+
+  ctx.save();
+  ctx.globalAlpha = clamp(fade);
+
+  // atmosphere halo
+  ctx.globalCompositeOperation = 'lighter';
+  const halo = ctx.createRadialGradient(cx, cy, r * 0.965, cx, cy, r * 1.12);
+  halo.addColorStop(0, 'rgba(120,190,255,0)');
+  halo.addColorStop(0.35, 'rgba(120,190,255,.42)');
+  halo.addColorStop(1, 'rgba(120,190,255,0)');
+  ctx.fillStyle = halo;
+  ctx.beginPath(); ctx.arc(cx, cy, r * 1.12, 0, TAU); ctx.fill();
+  ctx.globalCompositeOperation = 'source-over';
+
+  // body
+  const g = ctx.createRadialGradient(cx - r * 0.35, cy - r * 0.42, r * 0.02, cx, cy, r);
+  g.addColorStop(0, '#9ed2f2');
+  g.addColorStop(0.35, '#3f86c8');
+  g.addColorStop(0.72, '#164d8c');
+  g.addColorStop(1, '#04122c');
+  ctx.fillStyle = g;
+  ctx.beginPath(); ctx.arc(cx, cy, r, 0, TAU); ctx.fill();
+
+  // land + cloud texture
+  const fa = clamp(fade);
+  ctx.save();
+  ctx.beginPath(); ctx.arc(cx, cy, r, 0, TAU); ctx.clip();
+  const rn = mulberry32(99);
+  for (let i = 0; i < 22; i++) {
+    const ang = rn() * TAU, rad = Math.sqrt(rn()) * r * 0.92;
+    const x = cx + Math.cos(ang) * rad, y = cy + Math.sin(ang) * rad * 0.9;
+    const s = r * (0.06 + rn() * 0.2);
+    if (i % 3 === 0) {
+      ctx.globalAlpha = fa;
+      ctx.fillStyle = 'rgba(96,124,86,.5)';
+      ctx.beginPath(); ctx.ellipse(x, y, s, s * 0.62, rn() * TAU, 0, TAU); ctx.fill();
+    } else {
+      blit(SP.soft, x, y, s * 1.15, 0.24 * fa);
+    }
+  }
+  ctx.restore();
+  ctx.restore();
+}
+
+function drawReentry(p) {
+  const o = ramp(p, 0.298, 0.322, 0.335, 0.372);
+  if (o <= 0) return;
+  ctx.globalCompositeOperation = 'lighter';
+  const g = ctx.createLinearGradient(0, H, 0, H * 0.1);
+  g.addColorStop(0, `rgba(255,168,72,${0.5 * o})`);
+  g.addColorStop(0.45, `rgba(255,96,32,${0.22 * o})`);
+  g.addColorStop(1, 'rgba(255,60,20,0)');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, W, H);
+  blit(SP.warm, W * 0.5, H * 1.02, H * 0.95, 0.55 * o);
+  // streaks
+  for (let i = 0; i < 26; i++) {
+    const rn = ((i * 2654435761) % 1000) / 1000;
+    const x = frac(rn * 3.1) * W;
+    const y = frac(rn * 7.7 + p * 9) * H;
+    ctx.fillStyle = `rgba(255,214,160,${0.3 * o})`;
+    ctx.fillRect(x, y, 1.5, 26 + rn * 60);
+  }
+  ctx.globalCompositeOperation = 'source-over';
+}
+
+function drawSun(p) {
+  const o = ramp(p, 0.33, 0.38, 0.50, 0.70);
+  if (o <= 0) return;
+  const x = W * 0.74;
+  const y = lerp(H * 0.20, -H * 0.16, smooth((p - 0.40) / 0.16));
+  ctx.globalCompositeOperation = 'lighter';
+  blit(SP.soft, x, y, Math.max(W, H) * 0.62, 0.20 * o);
+  blit(SP.warm, x, y, Math.min(W, H) * 0.16, 0.5 * o);
+  ctx.globalCompositeOperation = 'source-over';
+}
+
+function drawClouds(p) {
+  for (const c of clouds) {
+    const y = flow(p, c.at, c.span);
+    if (y < -H * 0.5 || y > H * 1.5) continue;
+    const R = c.r * Math.min(W, H);
+    const edge = ramp(p, c.at - c.span * 1.4, c.at - c.span * 1.0, c.at + c.span * 1.0, c.at + c.span * 1.4);
+    for (const q of c.puffs) {
+      blit(SP.soft, c.x * W + q[0] * R, y + q[1] * R, R * q[2], c.a * edge * 0.55);
+    }
+  }
+}
+
+function drawBirds(p, t) {
+  for (const b of birds) {
+    const y = flow(p, b.at, b.span);
+    if (y < -40 || y > H + 40) continue;
+    const a = ramp(p, b.at - 0.03, b.at - 0.02, b.at + 0.02, b.at + 0.03);
+    if (a <= 0) continue;
+    const x = frac(b.x + (reduceMotion ? 0 : t * 0.012 * b.sp)) * (W + 120) - 60;
+    const flap = reduceMotion ? 0.5 : (0.5 + 0.5 * Math.sin(t * 3.4 + b.ph));
+    ctx.strokeStyle = `rgba(18,30,44,${0.5 * a})`;
+    ctx.lineWidth = Math.max(1, b.s * 0.11);
+    ctx.beginPath();
+    ctx.moveTo(x - b.s, y + b.s * 0.36 * flap);
+    ctx.quadraticCurveTo(x - b.s * 0.35, y - b.s * 0.22 * flap, x, y);
+    ctx.quadraticCurveTo(x + b.s * 0.35, y - b.s * 0.22 * flap, x + b.s, y + b.s * 0.36 * flap);
+    ctx.stroke();
+  }
+}
+
+function drawSurface(p, t) {
+  const y = flow(p, 0.508, 0.021);
+  if (y <= -H * 0.15) return;
+  if (y >= H * 1.2) return;
+
+  // water body below the line
+  const g = ctx.createLinearGradient(0, y, 0, H);
+  g.addColorStop(0, 'rgba(24,120,160,.96)');
+  g.addColorStop(0.4, '#0d6a94');
+  g.addColorStop(1, '#08517a');
+  ctx.fillStyle = g;
+  ctx.beginPath();
+  ctx.moveTo(0, H);
+  ctx.lineTo(0, y);
+  const step = Math.max(12, W / 90);
+  for (let x = 0; x <= W + step; x += step) {
+    const wv = Math.sin(x * 0.011 + t * (reduceMotion ? 0 : 1.1)) * 7
+             + Math.sin(x * 0.031 - t * (reduceMotion ? 0 : 1.7)) * 3.5;
+    ctx.lineTo(x, y + wv);
+  }
+  ctx.lineTo(W, H);
+  ctx.closePath();
+  ctx.fill();
+
+  // foam and glare on the crossing line
+  ctx.save();
+  ctx.globalCompositeOperation = 'lighter';
+  for (let x = 0; x <= W; x += step) {
+    const wv = Math.sin(x * 0.011 + t * (reduceMotion ? 0 : 1.1)) * 7;
+    blit(SP.soft, x, y + wv, step * 1.5, 0.1);
+  }
+  ctx.restore();
+}
+
+function drawShafts(p, t) {
+  const o = ramp(p, 0.505, 0.54, 0.62, 0.78);
+  if (o <= 0) return;
+  ctx.save();
+  ctx.globalCompositeOperation = 'lighter';
+  for (let i = 0; i < 7; i++) {
+    const base = (i / 7 + 0.06) * W;
+    const sway = reduceMotion ? 0 : Math.sin(t * 0.35 + i) * W * 0.03;
+    const wide = W * (0.035 + (i % 3) * 0.02);
+    const g = ctx.createLinearGradient(0, 0, 0, H * 0.95);
+    g.addColorStop(0, `rgba(190,238,255,${0.16 * o})`);
+    g.addColorStop(1, 'rgba(190,238,255,0)');
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.moveTo(base - wide * 0.35 + sway, -20);
+    ctx.lineTo(base + wide * 0.35 + sway, -20);
+    ctx.lineTo(base + wide * 2.2 + sway * 2, H);
+    ctx.lineTo(base - wide * 2.2 + sway * 2, H);
+    ctx.closePath();
+    ctx.fill();
+  }
+  ctx.restore();
+}
+
+function drawBubbles(p, t) {
+  const o = ramp(p, 0.505, 0.525, 0.60, 0.72);
+  if (o <= 0) return;
+  ctx.strokeStyle = `rgba(216,244,255,${0.42 * o})`;
+  for (const b of bubbles) {
+    const y = frac(b.y0 - p * b.rate - (reduceMotion ? 0 : t * 0.02)) * (H + 60) - 30;
+    const x = b.x * W + Math.sin(y * 0.02 + b.ph) * 9;
+    ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.arc(x, y, b.r, 0, TAU); ctx.stroke();
+  }
+}
+
+function drawFish(p, t) {
+  const o = ramp(p, 0.535, 0.555, 0.585, 0.615);
+  if (o <= 0) return;
+  const y0 = flow(p, 0.572, 0.05);
+  const cx = W * 0.36 + (reduceMotion ? 0 : Math.sin(t * 0.3) * W * 0.05);
+  const R = Math.min(W, H) * 0.30;
+  ctx.fillStyle = `rgba(198,226,238,${0.5 * o})`;
+  for (const f of fish) {
+    const wob = reduceMotion ? 0 : Math.sin(t * 2.2 + f.ph) * 4;
+    const x = cx + f.ox * R;
+    const y = y0 + f.oy * R * 0.55 + wob;
+    if (y < -20 || y > H + 20) continue;
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(Math.sin(t * 0.8 + f.ph) * 0.18);
+    ctx.beginPath();
+    ctx.ellipse(0, 0, f.s, f.s * 0.34, 0, 0, TAU);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.moveTo(-f.s * 0.95, 0);
+    ctx.lineTo(-f.s * 1.55, -f.s * 0.4);
+    ctx.lineTo(-f.s * 1.55, f.s * 0.4);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+}
+
+function drawWhale(p, t) {
+  const a = ramp(p, 0.585, 0.608, 0.638, 0.665);
+  if (a <= 0) return;
+  const y = flow(p, 0.622, 0.058);
+  const L = Math.min(W * 0.86, H * 1.05);
+  const x = W * 0.56 + (reduceMotion ? 0 : Math.sin(t * 0.22) * W * 0.02);
+  const tilt = 0.22;
+
+  ctx.save();
+  ctx.globalAlpha = a;
+  ctx.translate(x, y);
+  ctx.rotate(tilt);
+
+  ctx.beginPath();
+  ctx.moveTo(-L * 0.50, 0);
+  ctx.bezierCurveTo(-L * 0.34, -L * 0.115, L * 0.02, -L * 0.13, L * 0.30, -L * 0.06);
+  ctx.bezierCurveTo(L * 0.38, -L * 0.045, L * 0.42, -L * 0.03, L * 0.455, -L * 0.028);
+  ctx.lineTo(L * 0.57, -L * 0.15);
+  ctx.quadraticCurveTo(L * 0.50, 0, L * 0.57, L * 0.14);
+  ctx.lineTo(L * 0.455, L * 0.026);
+  ctx.bezierCurveTo(L * 0.20, L * 0.10, -L * 0.20, L * 0.12, -L * 0.50, 0);
+  ctx.closePath();
+  ctx.fillStyle = 'rgba(3,26,40,.88)';
+  ctx.fill();
+
+  // flipper
+  ctx.beginPath();
+  ctx.moveTo(-L * 0.16, L * 0.06);
+  ctx.quadraticCurveTo(-L * 0.06, L * 0.20, -L * 0.20, L * 0.17);
+  ctx.closePath();
+  ctx.fill();
+
+  // rim light off the back
+  ctx.strokeStyle = 'rgba(150,205,225,.22)';
+  ctx.lineWidth = Math.max(1, L * 0.004);
+  ctx.beginPath();
+  ctx.moveTo(-L * 0.46, -L * 0.03);
+  ctx.bezierCurveTo(-L * 0.30, -L * 0.125, L * 0.02, -L * 0.14, L * 0.29, -L * 0.07);
+  ctx.stroke();
+
+  ctx.restore();
+  ctx.globalAlpha = 1;
+}
+
+function drawJellies(p, t) {
+  for (const j of jellies) {
+    const y = flow(p, j.at, j.span);
+    if (y < -120 || y > H + 120) continue;
+    const a = ramp(p, j.at - j.span * 1.5, j.at - j.span, j.at + j.span, j.at + j.span * 1.5);
+    if (a <= 0) continue;
+    const pulse = reduceMotion ? 0.5 : 0.5 + 0.5 * Math.sin(t * 1.1 + j.ph);
+    const r = j.r * (0.92 + pulse * 0.14);
+    const x = j.x * W;
+
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    blit(SP.cyan, x, y, r * 3.1, 0.17 * a * (0.6 + pulse * 0.5));
+    ctx.restore();
+
+    ctx.save();
+    ctx.globalAlpha = a;
+    ctx.strokeStyle = 'rgba(168,238,246,.5)';
+    ctx.lineWidth = 1.2;
+    for (let i = 0; i < j.tent; i++) {
+      const off = (i / (j.tent - 1) - 0.5) * r * 1.4;
+      ctx.beginPath();
+      ctx.moveTo(x + off, y + r * 0.5);
+      ctx.quadraticCurveTo(
+        x + off + Math.sin(t * 1.3 + i + j.ph) * r * 0.35, y + r * 1.6,
+        x + off * 1.4 + Math.sin(t * 0.9 + i) * r * 0.3, y + r * 2.9);
+      ctx.stroke();
+    }
+    const bell = ctx.createLinearGradient(x, y - r, x, y + r * 0.6);
+    bell.addColorStop(0, 'rgba(206,250,255,.62)');
+    bell.addColorStop(1, 'rgba(96,196,222,.10)');
+    ctx.fillStyle = bell;
+    ctx.beginPath();
+    ctx.ellipse(x, y, r, r * (0.7 + pulse * 0.16), 0, Math.PI, TAU);
+    ctx.quadraticCurveTo(x, y + r * 0.36, x - r, y);
+    ctx.fill();
+    ctx.restore();
+  }
+}
+
+function drawAngler(p, t) {
+  const a = ramp(p, 0.836, 0.858, 0.884, 0.906);
+  if (a <= 0) return;
+  const y = flow(p, 0.87, 0.05);
+  const x = W * 0.34;
+  const s = Math.min(W, H) * 0.16;
+  const bob = reduceMotion ? 0 : Math.sin(t * 0.9) * s * 0.06;
+  const lx = x + s * 0.92, ly = y - s * 0.78 + bob;
+
+  ctx.save();
+  ctx.globalAlpha = a;
+
+  // the lure lights the animal, not the other way round
+  ctx.globalCompositeOperation = 'lighter';
+  blit(SP.cyan, lx, ly, s * 2.6, 0.30 * (reduceMotion ? 1 : 0.75 + 0.25 * Math.sin(t * 1.6)));
+  ctx.globalCompositeOperation = 'source-over';
+
+  ctx.fillStyle = 'rgba(2,14,22,.92)';
+  ctx.beginPath();
+  ctx.moveTo(x + s * 0.55, y - s * 0.06);
+  ctx.bezierCurveTo(x + s * 0.30, y - s * 0.62, x - s * 0.55, y - s * 0.52, x - s * 0.72, y + s * 0.02);
+  ctx.bezierCurveTo(x - s * 0.86, y + s * 0.42, x - s * 0.30, y + s * 0.66, x + s * 0.40, y + s * 0.34);
+  ctx.closePath();
+  ctx.fill();
+  // tail
+  ctx.beginPath();
+  ctx.moveTo(x - s * 0.66, y - s * 0.02);
+  ctx.lineTo(x - s * 1.02, y - s * 0.26);
+  ctx.lineTo(x - s * 1.02, y + s * 0.28);
+  ctx.closePath();
+  ctx.fill();
+  // jaw
+  ctx.beginPath();
+  ctx.moveTo(x + s * 0.55, y - s * 0.06);
+  ctx.lineTo(x + s * 0.44, y + s * 0.30);
+  ctx.lineTo(x + s * 0.06, y + s * 0.44);
+  ctx.closePath();
+  ctx.fill();
+  // teeth
+  ctx.fillStyle = 'rgba(206,238,246,.55)';
+  for (let i = 0; i < 6; i++) {
+    const tt = i / 5;
+    const tx = lerp(x + s * 0.50, x + s * 0.10, tt);
+    const ty = lerp(y + s * 0.04, y + s * 0.36, tt);
+    ctx.beginPath();
+    ctx.moveTo(tx, ty);
+    ctx.lineTo(tx + s * 0.035, ty + s * 0.09);
+    ctx.lineTo(tx - s * 0.02, ty + s * 0.07);
+    ctx.closePath();
+    ctx.fill();
+  }
+  // illicium
+  ctx.strokeStyle = 'rgba(4,18,26,.9)';
+  ctx.lineWidth = Math.max(1.2, s * 0.022);
+  ctx.beginPath();
+  ctx.moveTo(x + s * 0.18, y - s * 0.36);
+  ctx.quadraticCurveTo(x + s * 0.72, y - s * 0.92, lx, ly);
+  ctx.stroke();
+
+  ctx.globalCompositeOperation = 'lighter';
+  blit(SP.glow, lx, ly, s * 0.16, 0.95);
+  ctx.globalCompositeOperation = 'source-over';
+  ctx.restore();
+  ctx.globalAlpha = 1;
+}
+
+function drawSnow(p, t) {
+  const o = ramp(p, 0.52, 0.58, 0.985, 1.02);
+  if (o <= 0) return;
+  ctx.fillStyle = '#dff0f6';
+  for (const s of snow) {
+    const y = frac(s.y0 - p * s.rate - (reduceMotion ? 0 : t * s.drift)) * (H + 40) - 20;
+    const x = s.x * W + Math.sin(y * s.sway + s.ph) * 14;
+    ctx.globalAlpha = s.a * o * 0.5;
+    ctx.beginPath();
+    ctx.arc(x, y, s.r, 0, TAU);
+    ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+}
+
+function drawFlecks(p, t) {
+  const o = ramp(p, 0.70, 0.78, 0.99, 1.02);
+  if (o <= 0) return;
+  ctx.globalCompositeOperation = 'lighter';
+  for (const f of flecks) {
+    const y = frac(f.y0 - p * f.rate) * (H + 40) - 20;
+    const x = f.x * W + Math.sin(y * 0.01 + f.ph) * 22;
+    const pulse = reduceMotion ? 0.7 : 0.35 + 0.65 * Math.pow(0.5 + 0.5 * Math.sin(t * f.sp + f.ph), 3);
+    blit(f.spr, x, y, f.r * 5, 0.5 * o * pulse);
+  }
+  ctx.globalCompositeOperation = 'source-over';
+}
+
+function drawFloor(p, t) {
+  if (p < 0.90) return;
+  let y = flow(p, 0.985, 0.052);
+  y = Math.max(H * 0.56, y);
+  if (y > H * 1.05) return;
+
+  // vent glow first, behind the silhouette
+  const vx = W * 0.5, vy = y + H * 0.02;
+  const heat = ramp(p, 0.93, 0.965, 1.02, 1.05);
+  if (heat > 0) {
+    ctx.globalCompositeOperation = 'lighter';
+    const flick = reduceMotion ? 1 : 0.82 + 0.18 * Math.sin(t * 3.1) * Math.sin(t * 1.7);
+    blit(SP.warm, vx, vy, Math.min(W, H) * 0.34, 0.30 * heat * flick);
+    ctx.globalCompositeOperation = 'source-over';
+  }
+
+  // black smoke
+  if (heat > 0) {
+    for (const s of smoke) {
+      const tt = frac(s.t + (reduceMotion ? p * 3 : t * 0.05 * s.sp + p * 3));
+      const sy = vy - H * 0.06 - tt * H * 0.62;
+      const sx = vx + s.x * W * 0.05 + Math.sin(tt * 6 + s.t * 10) * W * 0.045 * tt;
+      blit(SP.soft, sx, sy, s.r * (1 + tt * 3.4), 0.10 * heat * (1 - tt));
+    }
+  }
+
+  // sediment
+  ctx.fillStyle = '#01070C';
+  ctx.beginPath();
+  ctx.moveTo(0, H + 10);
+  ctx.lineTo(0, y + Math.sin(1.2) * 8);
+  const step = Math.max(14, W / 70);
+  for (let x = 0; x <= W + step; x += step) {
+    const h = Math.sin(x * 0.004 + 1.2) * H * 0.022 + Math.sin(x * 0.013 + 4) * H * 0.008;
+    ctx.lineTo(x, y + h);
+  }
+  ctx.lineTo(W, H + 10);
+  ctx.closePath();
+  ctx.fill();
+
+  // a thin lip of settled silt catching the vent light
+  ctx.strokeStyle = 'rgba(96,132,146,.20)';
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.moveTo(0, y + Math.sin(1.2) * 8);
+  for (let x = 0; x <= W + step; x += step) {
+    const h = Math.sin(x * 0.004 + 1.2) * H * 0.022 + Math.sin(x * 0.013 + 4) * H * 0.008;
+    ctx.lineTo(x, y + h);
+  }
+  ctx.stroke();
+
+  // boulders
+  ctx.fillStyle = '#020A10';
+  for (const r of rocks) {
+    const bx = r.x * W, bw = r.w * W, bh = r.h * H;
+    ctx.beginPath();
+    ctx.moveTo(bx - bw / 2, y + 6);
+    ctx.quadraticCurveTo(bx - bw * 0.34, y - bh, bx, y - bh * 0.92);
+    ctx.quadraticCurveTo(bx + bw * 0.4, y - bh * 0.7, bx + bw / 2, y + 6);
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  // vent chimney
+  const cw = Math.min(W, H) * 0.05, ch = Math.min(W, H) * 0.20;
+  ctx.fillStyle = '#01080D';
+  ctx.beginPath();
+  ctx.moveTo(vx - cw, y + 12);
+  ctx.lineTo(vx - cw * 0.42, y - ch * 0.72);
+  ctx.lineTo(vx - cw * 0.28, y - ch);
+  ctx.lineTo(vx + cw * 0.30, y - ch * 0.94);
+  ctx.lineTo(vx + cw * 0.5, y - ch * 0.5);
+  ctx.lineTo(vx + cw * 1.05, y + 12);
+  ctx.closePath();
+  ctx.fill();
+  if (heat > 0) {
+    ctx.globalCompositeOperation = 'lighter';
+    blit(SP.warm, vx + cw * 0.02, y - ch * 0.9, cw * 1.1, 0.4 * heat);
+    ctx.globalCompositeOperation = 'source-over';
+  }
+
+  // tube worms
+  for (const wm of worms) {
+    const wx = wm.x * W, wh = wm.h * H;
+    ctx.strokeStyle = 'rgba(228,232,232,.30)';
+    ctx.lineWidth = Math.max(1.4, W * 0.0022);
+    ctx.beginPath();
+    ctx.moveTo(wx, y + 4);
+    ctx.quadraticCurveTo(wx + wm.lean * 12, y - wh * 0.6, wx + wm.lean * 26, y - wh);
+    ctx.stroke();
+    ctx.fillStyle = 'rgba(196,58,42,.55)';
+    ctx.beginPath();
+    ctx.arc(wx + wm.lean * 26, y - wh, Math.max(1.6, W * 0.0026), 0, TAU);
+    ctx.fill();
+  }
+}
+
+function drawVignette(p) {
+  const v = 0.24 + smooth(clamp((p - 0.55) / 0.4)) * 0.5;
+  const g = ctx.createRadialGradient(W * 0.5, H * 0.48, Math.min(W, H) * 0.22,
+                                     W * 0.5, H * 0.5, Math.max(W, H) * 0.82);
+  g.addColorStop(0, 'rgba(0,0,0,0)');
+  g.addColorStop(1, `rgba(0,2,5,${v})`);
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, W, H);
+}
+
+/* ══════════════════════════════════════════════════════════
+   7 · loop
+   ══════════════════════════════════════════════════════════ */
+
+let target = 0, shown = 0;
+let lastValue = '', lastUnit = '', lastMode = '', lastV = ['', '', ''];
+
+function readScroll() {
+  const max = document.body.scrollHeight - window.innerHeight;
+  target = max > 0 ? clamp(window.scrollY / max) : 0;
+}
+
+function paintChrome(p) {
+  // instrument chrome takes its colour from whatever is outside
+  const [top, bot] = skyAt(p);
+  const mid = mixc(top, bot, 0.5);
+  const lum = (0.2126 * mid[0] + 0.7152 * mid[1] + 0.0722 * mid[2]) / 255;
+  const k = smooth((lum - 0.36) / 0.26);
+  const ink = mixc([237, 243, 248], [5, 22, 32], k);
+  const s = el.root.style;
+  s.setProperty('--ink', rgb(ink));
+  s.setProperty('--ink-dim', rgb(ink, 0.55));
+  s.setProperty('--ink-faint', rgb(ink, lerp(0.18, 0.26, k)));
+  s.setProperty('--shadow', k > 0.5 ? 'rgba(240,250,255,.5)' : 'rgba(0,6,12,.55)');
+  s.setProperty('--mark', k > 0.5 ? '#8A5A12' : '#E8A13A');
+
+  const above = p < 0.508;
+  const alt = readAltitude(p), depth = readDepth(p);
+  const [val, unit] = above ? altitudeLabel(alt) : [group(depth), 'm'];
+  const mode = above ? 'Altitude' : 'Depth below sea level';
+  if (val !== lastValue) { el.value.textContent = val; lastValue = val; }
+  if (unit !== lastUnit) { el.unit.textContent = unit; lastUnit = unit; }
+  if (mode !== lastMode) { el.mode.textContent = mode; lastMode = mode; }
+
+  const v = vitalsFor(p, alt, depth);
+  if (v[0] !== lastV[0]) { el.press.textContent = v[0]; lastV[0] = v[0]; }
+  if (v[1] !== lastV[1]) { el.temp.textContent = v[1]; lastV[1] = v[1]; }
+  if (v[2] !== lastV[2]) { el.light.textContent = v[2]; lastV[2] = v[2]; }
+
+  railFill.style.height = (p * 84).toFixed(2) + 'vh';
+  for (let i = 0; i < tickEls.length; i++) {
+    const m = MARKS[i], t = tickEls[i];
+    t.classList.toggle('passed', p >= m.at);
+    t.classList.toggle('near', Math.abs(p - m.at) < 0.035);
+  }
+
+  el.invite.style.opacity = (1 - clamp(p / 0.012)).toFixed(3);
+  el.end.style.opacity = clamp((p - 0.988) / 0.012).toFixed(3);
+
+  for (let i = 0; i < chapterEls.length; i++) {
+    const d = Math.abs(p - CHAPTERS[i].at);
+    const a = 1 - smooth(clamp((d - 0.008) / 0.019));
+    const node = chapterEls[i];
+    node.style.opacity = a.toFixed(3);
+    const shift = (p - CHAPTERS[i].at) * (reduceMotion ? 0 : 900);
+    node.style.transform = window.innerWidth <= 640
+      ? `translate(0, calc(-50% + ${(-shift).toFixed(1)}px))`
+      : `translate(-50%, calc(-50% + ${(-shift).toFixed(1)}px))`;
+  }
+}
+
+function frame(ms) {
+  const t = ms / 1000;
+  shown += (target - shown) * (reduceMotion ? 1 : 0.09);
+  if (Math.abs(target - shown) < 1e-5) shown = target;
+  const p = shown;
+
+  ctx.save();
+  const shake = ramp(p, 0.30, 0.322, 0.338, 0.368) * (reduceMotion ? 0 : 1);
+  if (shake > 0) {
+    ctx.translate(Math.sin(t * 47) * 3.2 * shake, Math.cos(t * 61) * 3.2 * shake);
+  }
+
+  drawBackdrop(p);
+  drawStars(p, t);
+  drawNebulae(p);
+  drawGalaxy(p);
+  drawPlanets(p);
+  drawEarth(p);
+  drawSun(p);
+  drawReentry(p);
+  drawClouds(p);
+  drawBirds(p, t);
+  drawSurface(p, t);
+  drawShafts(p, t);
+  drawBubbles(p, t);
+  drawFish(p, t);
+  drawWhale(p, t);
+  drawJellies(p, t);
+  drawAngler(p, t);
+  drawSnow(p, t);
+  drawFlecks(p, t);
+  drawFloor(p, t);
+  drawVignette(p);
+
+  ctx.restore();
+  paintChrome(p);
+
+  requestAnimationFrame(frame);
+}
+
+/* ══════════════════════════════════════════════════════════
+   8 · go
+   ══════════════════════════════════════════════════════════ */
+
+let resizeTimer = null;
+window.addEventListener('resize', () => {
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(() => { resize(); readScroll(); }, 120);
+}, { passive: true });
+window.addEventListener('scroll', readScroll, { passive: true });
+window.addEventListener('orientationchange', () => setTimeout(resize, 250));
+
+resize();
+readScroll();
+shown = target;
+requestAnimationFrame(frame);
+
+})();
+
+</script>
+</body>
+</html>
